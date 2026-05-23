@@ -1,0 +1,29 @@
+@startuml
+abstract class AutomationScenario {
+  #scenarioId: String
+  #name: String
+  #isActive: boolean
+  +summary(): String
+  +deactivate(): void
+  +{abstract} executeScenario(triggerContext: String): String
+}
+
+class LightingScenario {
+  -targetBrightness: int
+  +executeScenario(triggerContext: String): String
+}
+
+class ClimateScenario {
+  -targetTemperature: int
+  +executeScenario(triggerContext: String): String
+}
+
+class SecurityScenario {
+  -securityLevel: String
+  +executeScenario(triggerContext: String): String
+}
+
+AutomationScenario <|-- LightingScenario
+AutomationScenario <|-- ClimateScenario
+AutomationScenario <|-- SecurityScenario
+@enduml
